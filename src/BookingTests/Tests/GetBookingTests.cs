@@ -11,9 +11,9 @@ public class GetBookingTests : ApiTestBase
         var created = await CreateBookingAsync(new BookingBuilder().WithFirstName(UniqueName()).Build());
 
         var response = await Api.GetBookingAsync(created.BookingId);
-        var booking = await BookingApiClient.ReadAsync<Booking>(response);
 
         Assert.That((int)response.StatusCode, Is.EqualTo(200));
+        var booking = await BookingApiClient.ReadAsync<Booking>(response);
         Assert.That(booking.FirstName, Is.EqualTo(created.Booking.FirstName));
     }
 

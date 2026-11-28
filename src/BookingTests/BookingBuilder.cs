@@ -10,7 +10,6 @@ public class BookingBuilder
     private bool _depositPaid = true;
     private string _checkIn = DateTime.Today.AddDays(10).ToString("yyyy-MM-dd");
     private string _checkOut = DateTime.Today.AddDays(13).ToString("yyyy-MM-dd");
-    private string? _additionalNeeds = "Breakfast";
 
     public BookingBuilder WithFirstName(string firstName)
     {
@@ -52,7 +51,7 @@ public class BookingBuilder
             TotalPrice = _totalPrice,
             DepositPaid = _depositPaid,
             BookingDates = new BookingDates { CheckIn = _checkIn, CheckOut = _checkOut },
-            AdditionalNeeds = _additionalNeeds
+            AdditionalNeeds = "Breakfast"
         };
     }
 }

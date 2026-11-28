@@ -75,11 +75,11 @@ public class CreateBookingTests : ApiTestBase
 
     // DEF-003: invalid date is saved as "0NaN-aN-aN"
     [Category("KnownBug")]
-    [TestCase("2026-13-45", "2026-12-10")]
-    [TestCase("not-a-date", "2026-12-10")]
-    public async Task Create_InvalidDateFormat_Returns400(string checkIn, string checkOut)
+    [TestCase("2026-13-45")]
+    [TestCase("not-a-date")]
+    public async Task Create_InvalidDateFormat_Returns400(string checkIn)
     {
-        var response = await Api.CreateBookingAsync(new BookingBuilder().WithDates(checkIn, checkOut).Build());
+        var response = await Api.CreateBookingAsync(new BookingBuilder().WithDates(checkIn, Date(12)).Build());
         await RememberIfCreated(response);
 
         Assert.That((int)response.StatusCode, Is.EqualTo(400), "DEF-003");
