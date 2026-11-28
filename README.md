@@ -49,11 +49,13 @@ Every test creates the bookings it needs and deletes them at the end, so nothing
 
 ## Results
 
-Last saved run, `pwsh ./scripts/run-tests.ps1` on 2026-11-28:
+`pwsh ./scripts/run-tests.ps1` (known bugs left out) on 2026-11-28:
 
 | Run | Total | Passed | Failed | Skipped |
-|-----|--------:|---------:|---------:|----------:|
-| `TestCategory!=KnownBug` | 30 | 30 | 0 | 0 |
+|-----|------:|-------:|-------:|--------:|
+| Local, macOS | 30 | 30 | 0 | 0 |
+| GitLab CI, Linux | 30 | 30 | 0 | 0 |
+| GitLab CI, Windows | 30 | 30 | 0 | 0 |
 
 - 41 test cases in 25 test methods, 11 of them marked `KnownBug`.
 - 7 defects found:
